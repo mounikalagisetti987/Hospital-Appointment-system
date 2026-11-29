@@ -4,7 +4,7 @@ name: Docker deployment for Hospital Management
 on:
   push:
     branches:
-      - child
+      - main
 
 jobs:
 
