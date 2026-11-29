@@ -8,7 +8,7 @@ on:
 
 jobs:
 
-  # JOB 1: BUILD AND PUSH DOCKER IMAGE
+  # JOB 1: BUILD AND PUSH DOCKER IMAGEs
   build:
     runs-on: ubuntu-latest
 
