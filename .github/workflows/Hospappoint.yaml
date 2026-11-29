@@ -84,14 +84,12 @@ jobs:
             sudo docker rm -f backend frontend || true
             echo "Deploying backend..."
             sudo docker run -d \
-              --restart unless-stopped \
               --name backend \
               --network hospital-net \
               -p 8000:8000 \
               021628611487.dkr.ecr.us-east-2.amazonaws.com/back-end:${{ github.sha }}
             echo "Deploying frontend..."
             sudo docker run -d \
-              --restart unless-stopped \
               --name frontend \
               --network hospital-net \
               -p 3000:80 \
