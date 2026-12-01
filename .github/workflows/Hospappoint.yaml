@@ -40,7 +40,7 @@ jobs:
           push: true
           tags: |
             ${{ steps.ecr.outputs.registry }}/back-end:${{ github.sha }}
-            ${{ steps.ecr.outputs.registry }}/back-end:latest
+            
 
       # Build and push frontend image
       - name: Build and push frontend image
@@ -54,7 +54,7 @@ jobs:
             
 
 
-  # JOB 2: DEPLOY TO EC2
+  
 # JOB 2: DEPLOY TO EC2
   deploy:
     needs: build
@@ -80,7 +80,7 @@ jobs:
             echo "Pulling frontend image..."
             sudo docker pull 021628611487.dkr.ecr.us-east-2.amazonaws.com/front-end:${{ github.sha }}
             echo "Creating Docker network..."
-            sudo docker network inspect hospital-net >/dev/null 2>&1 || sudo docker network create hospital-net
+          #  sudo docker network inspect hospital-net >/dev/null 2>&1 || sudo docker network create hospital-net
             echo "Removing old containers..."
             sudo docker rm -f backend frontend || true
             echo "Deploying backend..."
