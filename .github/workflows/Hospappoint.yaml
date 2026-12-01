@@ -51,7 +51,7 @@ jobs:
           push: true
           tags: |
             ${{ steps.ecr.outputs.registry }}/front-end:${{ github.sha }}
-            ${{ steps.ecr.outputs.registry }}/front-end:latest
+            
 
 
   # JOB 2: DEPLOY TO EC2
